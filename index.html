@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>💜</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: url("galaxy.jpg") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#container {
+    text-align: center;
+    color: white;
+    width: 80%;
+}
+
+#text {
+    font-size: 28px;
+    min-height: 120px;
+    margin-bottom: 30px;
+}
+
+button {
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 34px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#heartImage {
+    display: none;
+    width: 33vw;
+    max-width: 400px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<div id="container">
+    <div id="text"></div>
+    <div id="buttons"></div>
+    <img id="heartImage" src="heart.png">
+</div>
+
+<script>
+const textEl = document.getElementById("text");
+const buttonsEl = document.getElementById("buttons");
+const heartImage = document.getElementById("heartImage");
+const music = document.getElementById("music");
+
+function typeText(sentence, callback) {
+    textEl.innerHTML = "";
+    const words = sentence.split(" ");
+    let i = 0;
+
+    const interval = setInterval(() => {
+        textEl.innerHTML += words[i] + " ";
+        i++;
+        if (i >= words.length) {
+            clearInterval(interval);
+            if (callback) setTimeout(callback, 600);
+        }
+    }, 300);
+}
+
+function clearButtons() {
+    buttonsEl.innerHTML = "";
+}
+
+function ready() {
+    clearButtons();
+    buttonsEl.innerHTML = `<button onclick="step1()">Sẵn sàng</button>`;
+}
+
+function step1() {
+    clearButtons();
+    typeText(
+        "Trong thời gian qua, từng ngày chúng ta trò chuyện, quan tâm nhau, từng dòng tin nhắn hỏi han, chia sẻ",
+        () => buttonsEl.innerHTML = `<button onclick="step2()">Tiếp tục</button>`
+    );
+}
+
+function step2() {
+    clearButtons();
+    typeText(
+        "Em dần cảm thấy muốn được thương chị, muốn được ở bên quan tâm và sẻ chia từng khoảnh khắc với chị mỗi ngày.",
+        () => buttonsEl.innerHTML = `<button onclick="step3()">Tiếp tục</button>`
+    );
+}
+
+function step3() {
+    clearButtons();
+    typeText(
+        "Chị cho phép em được thương và bên cạnh chị nhaaa",
+        showChoice
+    );
+}
+
+function showChoice() {
+    buttonsEl.innerHTML = `
+        <button onclick="agree()">Đồng ý</button>
+        <button onclick="think()">Cần suy nghĩ thêm</button>
+    `;
+}
+
+function agree() {
+    clearButtons();
+    typeText(
+        "Em yêu chị, chúc mừng chị đã sở hữu Lysoul.",
+        () => {
+            buttonsEl.innerHTML =
+                `<button onclick="showHeart()">Hãy bấm vào đây</button>`;
+        }
+    );
+}
+
+function think() {
+    clearButtons();
+    typeText(
+        "Chị đừng tắt nha, nhắn cho em, suy nghĩ chút rùi chọn nút tiếp nha"
+    );
+    buttonsEl.innerHTML = `
+        <button onclick="agree()">Đồng ý</button>
+        <button onclick="end()">Từ chối, nhắn cho em trái tim trắng nhé.</button>
+    `;
+}
+
+function showHeart() {
+    textEl.innerHTML = "";
+    clearButtons();
+    heartImage.style.display = "block";
+
+    setTimeout(end, 3000);
+}
+
+function end() {
+    music.pause();
+    document.body.innerHTML = "";
+}
+
+// Bắt đầu + bật nhạc (trình duyệt cần tương tác)
+ready();
+document.body.addEventListener("click", () => {
+    music.volume = 0.25;
+    music.play();
+}, { once: true });
+</script>
+
+</body>
+</html>
